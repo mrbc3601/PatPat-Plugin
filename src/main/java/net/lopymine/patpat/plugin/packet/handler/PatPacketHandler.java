@@ -87,7 +87,10 @@ public class PatPacketHandler implements IPacketHandler {
 			return;
 		}
 
-		if (livingEntity.isInvisible()) {
+		// Allow only PetsPlugin carriers explicitly marked for PatPat.
+		// Other invisible entities remain excluded as before.
+		boolean petsPluginPatTarget = livingEntity.getScoreboardTags().contains("petsplugin:pat_target");
+		if (livingEntity.isInvisible() && !petsPluginPatTarget) {
 			return;
 		}
 
